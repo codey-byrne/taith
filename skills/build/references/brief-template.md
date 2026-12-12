@@ -37,7 +37,7 @@ Goal of the whole change, in one or two sentences: <from the outline's opening l
 - Worktree: `<absolute path>`
 - Branch: `<branch>`
 - Base commit: `<sha>`
-- Model: `<sonnet | opus>`
+- Model: `<opus | sonnet for a mechanical slice>`
 
 ## What you write at the end
 
