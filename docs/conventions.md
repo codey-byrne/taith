@@ -39,7 +39,8 @@ Every skill sets `disable-model-invocation: true` (section 4.6). The plugin has 
 
 The `Skill` tool refuses a skill that sets `disable-model-invocation`. A skill that needs another skill reads the file and follows it.
 
-- Write the pointer as the skill name in bold with its path, such as "Read the **how** skill (`../how/SKILL.md`)". The path is relative to the folder of the skill that contains the pointer.
+- Write the pointer as the skill name in bold with its path, such as "Read the **how** skill (`../how/SKILL.md`)". The path is relative to the folder of the skill that contains the pointer. This holds in a playbook too: `skills/lead/playbooks/feature.md` writes `../research/SKILL.md`, resolved from `skills/lead/`.
+- A Markdown link inside a `references/` file is the exception. It resolves from the file itself, as GitHub resolves it.
 - Claude Code prints a skill's base directory when the skill is invoked. Resolve relative paths against it.
 - A native subagent cannot see that base directory. Put the absolute path of the skill file in its prompt.
 - An hc worker gets its skill as the slash command in its launch prompt, such as `/taith:build-slice <brief file>`. It then reads other skills by relative path.
@@ -55,7 +56,8 @@ Skills use Claude Code names.
 | Ask the person a multiple-choice question | `AskUserQuestion`, or plain text when it is absent |
 | Track steps | `TodoWrite` when the session offers it, otherwise a list in the reply |
 | Read-only fan-out with no special contract | `subagent_type: "Explore"` |
-| Code lookup and research | `subagent_type: "taith:explorer"` |
+| Code lookup and `how` walkthrough explorers | `subagent_type: "Explore"` |
+| Research, and any explorer that writes its answer to a file | `subagent_type: "taith:explorer"` |
 | A helper that needs MCP tools | `subagent_type: "general-purpose"` |
 
 A subagent runs in the background by default and notifies its parent when it finishes. Skills do not pass `run_in_background`.
@@ -83,7 +85,7 @@ Do not reword a kept skill for style. Its prose is the source author's.
 
 ## Roles and models
 
-A skill names a role and never a model. The role sheet at `skills/lead/references/roles.md` maps each role to a backend, a model and an effort level. A line in `~/.claude/rules/taith-roles.md` overrides the sheet. The `setup` skill writes that file.
+A skill names a role and never a model. One exception: an outline slice and its brief may pick `sonnet` or `opus` within the implementer role, as plan section 4.7 asks. The role sheet at `skills/lead/references/roles.md` maps each role to a backend, a model and an effort level. A line in `~/.claude/rules/taith-roles.md` overrides the sheet. The `setup` skill writes that file.
 
 ## Artifacts
 
@@ -189,7 +191,7 @@ Text copied from a source repo keeps the source author's style.
 | lead | the one session the person talks to |
 | worker | an hc session started for one job |
 | subagent | a native subagent started with the `Agent` tool |
-| explorer | the read-only subagent that answers a code question |
+| explorer | the subagent that answers a code question and changes no code |
 | slice | one vertical cut of the work in the outline |
 | brief | the file a worker reads to do one slice |
 | notes | the file a worker leaves for the next slice |
@@ -205,7 +207,7 @@ Text copied from a source repo keeps the source author's style.
 | `lead` playbooks `quick`, `feature` | hybrid | pstack `feature` playbook, Codey's pipeline, riptide tiers |
 | `research` | hybrid | Codey's `research`, riptide `create-research-questions` and `create-research` |
 | `how` | hybrid | pstack `how`, the lookup contract in plan section 4.8 |
-| `why` | kept | pstack `why` |
+| `why` | kept | pstack `why`. One addition: "When research calls this skill", so a research history question writes to its section file |
 | `design` | hybrid | Codey's `design`, riptide `create-design-discussion`, `create-prd`, `create-tdd` |
 | `design/references/views.md` | adapted | riptide `show-me` and the views in `create-tdd` and `create-research` |
 | `architect` | hybrid | pstack `architect`, Codey's design-it-twice runner constraints |
@@ -215,7 +217,7 @@ Text copied from a source repo keeps the source author's style.
 | `build-slice` | hybrid | riptide `outline-implementer-agent`, pstack `poteto-agent`, Codey's implementer template |
 | `principle-*` (24) | kept | pstack |
 | `explorer` | hybrid | riptide `codebase-locator`, `codebase-analyzer`, `codebase-pattern-finder`, pstack's how explorer |
-| `web-researcher` | kept | riptide `web-search-researcher` |
+| `web-researcher` | kept | riptide `web-search-researcher`. The frontmatter adds `Write`, so it can write its research section file |
 | `slice-checker` | new | plan section 4.2 step 5 |
 | `grill` | adapted | Codey's `grilling`, the batched defaults of plan section 4.2, riptide `create-design-discussion` (a question stays open until the person resolves it) |
 | `domain-modelling` | kept | Codey's `domain-modelling` |
