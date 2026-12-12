@@ -229,6 +229,14 @@ Text copied from a source repo keeps the source author's style.
 | `explorer` | hybrid | humanlayer `rpi` `codebase-locator`, `codebase-analyzer`, `codebase-pattern-finder`, pstack's how explorer |
 | `web-researcher` | kept | humanlayer `rpi` `web-search-researcher`, with taith's name, description and tool list. The tool list adds `Write`, so it can write its research section file |
 | `slice-checker` | new | plan section 4.2 step 5 |
+| `grill` | adapted | Codey's `grilling`, the batched defaults of plan section 4.2, riptide `create-design-discussion` (a question stays open until the person resolves it) |
+| `domain-modelling` | kept | Codey's `domain-modelling` |
+| `test-first` | hybrid | Codey's `tdd`, pstack `tdd`, plan section 4.4 |
+| `comments` | hybrid | Codey's `code-doc`, pstack `no-comments`, plan section 4.4b |
+| `arena` | adapted | pstack `arena` |
+| `interrogate` | adapted | pstack `interrogate` |
+| `swarm` | adapted | pstack `swarm` |
+| `blast-radius` | kept | pstack `blast-radius` |
 | `open-pr` | hybrid | Codey's `open-pr`, humanlayer-skills `visual-pr` (the body layout and the change outline), riptide `ci-commit`, pstack `opening-a-pr` |
 | `own-pr` | adapted | pstack Autopilot-full's owner, which upstream kept when it deleted `orchestrate`: one owner per PR, build to merge-ready |
 | `run-loop` | adapted | pstack `babysit`, `shipping`, `hillclimb` and `autonomous-run`, as one launcher |
@@ -251,11 +259,6 @@ Core and utility skills point at these by their agreed names. Each pointer resol
 
 | Item | Pointed at from |
 | --- | --- |
-| `review` | `lead`, `build`, the feature playbook |
-| `grill`, `domain-modelling` | `design`, `setup`, `improve-codebase-design` |
-| `arena` | `architect`, `improve-codebase-design` through `architect` |
-| `test-first`, `comments` | `build-slice`, the quick playbook |
-| `interrogate`, `swarm` | `lead` |
 | The other playbooks | Each PR that adds a playbook also adds its line to the list in `skills/lead/SKILL.md` |
 | Every planned skill in its routing table | `help`, which says a skill has not shipped when its folder is missing |
 

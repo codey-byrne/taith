@@ -83,6 +83,9 @@ Add `.planning/` to your `.gitignore`, or to `.git/info/exclude`, if you do not 
 | `skills/build/`, `skills/build-slice/` | The lead's build step and the worker that implements one slice |
 | `skills/open-pr/` | Opens the PR, with a description that shows the shape of the change |
 | `skills/own-pr/`, `skills/run-loop/` | The workers that own one PR of a program and that run one long loop |
+| `skills/grill/`, `skills/domain-modelling/` | How a question is put to you, and the glossary and ADRs written as decisions land |
+| `skills/test-first/`, `skills/comments/` | What every session that writes code follows for tests and comments |
+| `skills/arena/`, `skills/interrogate/`, `skills/swarm/`, `skills/blast-radius/` | Parallel candidates with a judge, adversaries that must prove a finding, plain fan-out, and what a change breaks elsewhere |
 | `skills/principle-*/` | pstack's 24 principles, unchanged |
 | `skills/setup/`, `skills/help/` and the other utility skills | Setup, help, writing, recall, verification and statechart skills. The full list is in the "Utility skills" section of [docs/conventions.md](docs/conventions.md) |
 | `agents/` | The `explorer`, `web-researcher`, `slice-checker` and `delegate` subagents |
