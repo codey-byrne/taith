@@ -80,8 +80,12 @@ A skill marked "kept" in plan section 5 is copied from its source with only thes
 | `poteto-agent` | `taith:delegate` |
 | `/setup-pstack` | `/taith:setup` |
 | Cursor Automations, Bugbot, cloud agents | delete the step |
+| the line that points at the Claude Code adapter (`docs/harness/claude-code.md`) | delete the line. This table does the adapter's job |
+| a pointer to a pstack skill taith does not ship, such as **typescript-best-practices** | the name in backticks, with no path |
 
 Do not reword a kept skill for style. Its prose is the source author's.
+
+Kept pstack skills are synced to `harness/pstack/claude-code` at upstream commit `d42aff0` (2026-11-19). Note the commit here when you sync again.
 
 ## Roles and models
 
