@@ -11,11 +11,9 @@ If the `Agent` tool rejects a model, omit `model` so the subagent runs on the se
 | Role | `subagent_type` | Model | Effort | Used by |
 | --- | --- | --- | --- | --- |
 | lookup | `Explore` | haiku | low | `how` lookups from any skill |
-| how explorer | `Explore` | sonnet | medium | `how` walkthroughs |
 | explorer | `taith:explorer` | sonnet | medium | `research` |
 | how explainer | `taith:explorer` | opus | high | `how` walkthroughs |
-| why investigator | `general-purpose` | sonnet | medium | `why` |
-| why synthesizer | `general-purpose` | opus | high | `why` |
+| why investigator | `general-purpose` | opus | high | `why` |
 | web researcher | `taith:web-researcher` | sonnet | medium | `research` |
 | architect runner | `general-purpose` | opus | high | `architect` through `arena` |
 | slice checker | `taith:slice-checker` | sonnet | medium | `build` |
