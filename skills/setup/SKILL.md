@@ -26,14 +26,13 @@ Read the role sheet for the defaults. If `~/.claude/rules/taith-roles.md` exists
 
 ### 3. Ask for a budget
 
-Ask the person for a budget with `AskUserQuestion`, or plain text when it is absent. Offer these four labels, and name the current budget when the file records one.
+Ask the person for a budget with `AskUserQuestion`, or plain text when it is absent. Offer these three labels, and name the current budget when the file records one. A recorded `unlimited` becomes `large`, because no role runs above `xhigh`.
 
-- `unlimited`: every role at `max`
 - `large`: every role at `xhigh`
 - `medium`: every role at `high`
 - `small`: every role at `medium`
 
-Say that answering `sheet` keeps the effort the role sheet gives each role. With no file, that is the current state. `AskUserQuestion` takes at most four options, and the person can type `sheet` as their own answer.
+Say that answering `sheet` keeps the effort the role sheet gives each role. With no file, that is the current state. The person can also type `sheet` as their own answer.
 
 A budget sets the effort of every native role to the same level. It changes no model. On a run after the first, a line whose model differs from the sheet, or whose effort differs from the recorded budget's level, was set by hand. It keeps its value.
 
@@ -41,7 +40,7 @@ A budget sets the effort of every native role to the same level. It changes no m
 
 Show every native role with its model and effort after the budget, and mark each one that differs from the sheet. Ask whether to accept the table or change specific roles. Use `AskUserQuestion`, or plain text when it is absent.
 
-- A role takes one model and one effort level: `low`, `medium`, `high`, `xhigh` or `max`.
+- A role takes one model and one effort level: `low`, `medium`, `high` or `xhigh`. No role runs above `xhigh`.
 - The value `session` runs the role on the session model. The `Agent` call then omits `model`.
 - Do not offer `implementer`, `native implementer`, `pr-owner` or `loop-runner`. The brief or the role sheet sets those per job.
 - If cost is the worry, say where the tokens go. Research explorers, the slice workers and the review lanes are the fan-outs. A cheaper model on those roles saves the most.
