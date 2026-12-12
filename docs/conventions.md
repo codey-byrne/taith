@@ -103,6 +103,8 @@ Each task keeps its files under `.planning/<feature>/` in the checkout where the
 ├── research.md            # the section files joined in question order
 ├── design.md              # lead writes. Numbered decisions, not-doing list, rejected options
 ├── outline.md             # lead writes. Digest, then slices
+├── resume.md              # a paused session writes. The next session reads it first
+├── prs/<pr>/              # Program tier. One outline and one owner brief per PR
 ├── slices/
 │   ├── N-brief.md         # lead writes just before it delegates slice N
 │   └── N-notes.md         # the slice N implementer writes at the end
@@ -210,26 +212,35 @@ Text copied from a source repo keeps the source author's style.
 | --- | --- | --- |
 | `lead` | hybrid | pstack `poteto-mode`, riptide's workflow tiers, plan sections 4.2 and 4.8 |
 | `lead` playbooks `quick`, `feature` | hybrid | pstack `feature` playbook, Codey's pipeline, riptide tiers |
-| `research` | hybrid | Codey's `research`, riptide `create-research-questions` and `create-research` |
+| `research` | hybrid | Codey's `research`, humanlayer `rpi` `create-research-questions` and `create-research` |
 | `how` | hybrid | pstack `how` at `d42aff0`, whose walkthrough is one explainer with a five-sentence brief, and the lookup contract in plan section 4.8 |
 | `why` | adapted | pstack `why` at `d42aff0`, wrapped in one subagent because history is bulk, plus "When research calls this skill", so a research history question writes to its section file |
-| `design` | hybrid | Codey's `design`, riptide `create-design-discussion`, `create-prd`, `create-tdd` |
-| `design/references/views.md` | adapted | riptide `show-me` and the views in `create-tdd` and `create-research` |
-| `architect` | hybrid | pstack `architect` at `d42aff0` (trace, then two sketches, arena only when large or contested), taith's follow-the-pattern path, Codey's design-it-twice runner constraints in the runner prompt |
+| `design` | hybrid | Codey's `design`, humanlayer `rpi` `create-design-discussion`, `create-prd`, `create-tdd` |
+| `show-me` | adapted | humanlayer `show-me`, and the contract and dependency-map views in `rpi` `create-tdd` |
+| `architect` | hybrid | pstack `architect` at `d42aff0` (trace, then two sketches, arena only when large or contested), taith's follow-the-pattern path, Codey's design-it-twice runner constraints in the runner prompt, the views humanlayer `rpi` `create-tdd` asks for |
 | `codebase-designing` | adapted | Codey's `codebase-designing`, pstack `architect`'s design red flags |
-| `outline` | hybrid | Codey's `structure`, riptide `create-structure-outline`, pstack's throughput checkpoint |
+| `outline` | hybrid | Codey's `structure`, humanlayer `rpi` `create-structure-outline`, pstack's throughput checkpoint |
 | `build` | hybrid | Codey's `implement`, riptide `implement-outline`, pstack `feature` step 4 and `orchestrate` |
 | `build-slice` | hybrid | riptide `outline-implementer-agent`, pstack `poteto-agent`, Codey's implementer template |
 | `principle-*` (24) | kept | pstack |
-| `explorer` | hybrid | riptide `codebase-locator`, `codebase-analyzer`, `codebase-pattern-finder`, pstack's how explorer |
-| `web-researcher` | kept | riptide `web-search-researcher`. The frontmatter adds `Write`, so it can write its research section file |
+| `explorer` | hybrid | humanlayer `rpi` `codebase-locator`, `codebase-analyzer`, `codebase-pattern-finder`, pstack's how explorer |
+| `web-researcher` | kept | humanlayer `rpi` `web-search-researcher`, with taith's name, description and tool list. The tool list adds `Write`, so it can write its research section file |
 | `slice-checker` | new | plan section 4.2 step 5 |
 | `open-pr` | hybrid | Codey's `open-pr`, humanlayer-skills `visual-pr` (the body layout and the change outline), riptide `ci-commit`, pstack `opening-a-pr` |
 | `own-pr` | adapted | pstack Autopilot-full's owner, which upstream kept when it deleted `orchestrate`: one owner per PR, build to merge-ready |
 | `run-loop` | adapted | pstack `babysit`, `shipping`, `hillclimb` and `autonomous-run`, as one launcher |
 | `delegate` | adapted | pstack `poteto-agent` |
+| `lead` playbook `program` | hybrid | pstack `orchestrate`, `autopilot-full`, `autopilot-stack` and `multi-phase-plan` playbooks |
+| `lead` playbooks `refactoring`, `bug-fix`, `investigation`, `prototype`, `perf-issue`, `hillclimb`, `runtime-forensics`, `trace-forensics`, `visual-parity`, `eval`, `babysit`, `shipping`, `autonomous-run`, `session-pickup`, `pause-safely`, `worktree-cleanup`, `authoring-a-skill` | adapted | the pstack playbook of the same name. `bug-fix`, `session-pickup`, `pause-safely` and `worktree-cleanup` also take wording from the pstack Claude Code port |
 | `review` | hybrid | Codey's `three-axis-review`, riptide `implementation-reviewer`'s four buckets in the Spec lane, decisions 6 to 10. Conflicting findings keep the source's precedence rule in a loop |
 | `comment-sicko` | adapted | pstack `comment-sicko`, report-only (decision 6). It checks a justification against nearby code only: pstack's `/how` and `/why` calls are dropped, because a subagent has no `Skill` tool and starts no explorers |
+
+"humanlayer" in this table is [humanlayer/skills](https://github.com/humanlayer/skills), MIT, version 1.1.0 of its `rpi` plugin. "riptide" is `riptide-skills`, an older copy of the same workflow that carries no licence file. Where both hold a file, taith follows humanlayer. The `lead` and `build` rows still say riptide because the core PR wrote them from the older copy and nobody has compared them with humanlayer yet.
+
+Two departures from humanlayer that are taith's own:
+
+- **One editing pass.** `design` and `outline` end with one pass that reads the document as its reader would. `rpi` has no such step.
+- **Facts found in design.** `rpi` folds them back into the research document. taith states them in `design.md` with their citation, so `research.md` stays the record of what research found.
 
 ## What the core PR leaves for later PRs
 
