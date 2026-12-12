@@ -21,7 +21,8 @@ No role runs above `xhigh`. For the hardest work, raise a role one step. Use Fab
 | slice checker | `taith:slice-checker` | opus | medium | `build` |
 | review axis | `Explore` | opus | high | `review` lanes and its recheck |
 | comment reviewer | `taith:comment-sicko` | opus | medium | `review` |
-| native implementer | `general-purpose` | opus, or sonnet when the brief says the slice is mechanical | high | `build`, when hc is absent |
+| native implementer | `taith:delegate` | opus, or sonnet when the brief says the slice is mechanical | high | `build`, when hc is absent |
+| delegate | `taith:delegate` | opus, or sonnet when the brief says the task is mechanical | high | a code-writing or helper task from the lead, a PR owner or a loop runner |
 | arena runner | `general-purpose` | opus | high | `arena`, when the caller names no role |
 | interrogate adversary | `general-purpose` | opus | high | `interrogate` |
 | swarm worker | `general-purpose` | opus | high | `swarm` lanes that write |
@@ -42,9 +43,11 @@ The lead, a coordinator, and design judging run on the strongest model available
 | Role | Launch prompt | Model | Permission mode | Lives for |
 | --- | --- | --- | --- | --- |
 | implementer | `/taith:build-slice <brief file>` | opus at high, or sonnet when the brief says the slice is mechanical | `acceptEdits`, plus the allowlist the script writes from the brief's verify commands | one slice |
-| pr-owner | `/taith:own-pr <outline section>` | opus | as implementer | one PR, build to merge-ready |
-| loop-runner | `/taith:run-loop <playbook> <target>` | opus | as implementer | one babysit, hillclimb, shipping or autonomous run |
+| pr-owner | `/taith:own-pr <brief file>` | opus | as implementer | one PR, build to merge-ready |
+| loop-runner | `/taith:run-loop <brief file>` | opus | as implementer | one babysit, hillclimb, shipping or autonomous run |
 | vendor-reviewer | a plain-text prompt that names a brief file by absolute path | another vendor's model, from the recipes below | read-only | one review, one `arena` judging pass or one `interrogate` attack |
+
+A PR owner and a loop runner have no native fallback, because each must start its own subagents. Without hc the lead does the job itself, as the **own-pr** and **run-loop** skills say.
 
 The hc path is not verified. See `docs/conventions.md`.
 
