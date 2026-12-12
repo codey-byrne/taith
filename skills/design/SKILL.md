@@ -61,7 +61,7 @@ Raise every conflict that research found between the code and what the task assu
 
 Run the **architect** skill (`../architect/SKILL.md`). It produces the system design and the program design as one design package, contracts first.
 
-Architect runs design it twice only when the change adds or moves an interface, or the shape is contested. A change that fits a pattern research found gets one sketch that follows the pattern. Tell the person which path it took and why.
+Architect sketches two shapes when the change adds or moves an interface and follows no pattern research found. Otherwise it gives one sketch that follows the pattern. It runs arena only for a large or contested design. Tell the person which path it took and why.
 
 The person is not asked to pick between raw candidates.
 
