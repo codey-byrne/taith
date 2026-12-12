@@ -133,7 +133,7 @@ A fresh context alone is not a reason for an hc worker. A native subagent alread
 - **Give pointers, not pasted context.** A brief names files and sections. It names the evidence that proves the work is done.
 - **You own every worker's output.** Judge it by its diff verdict, its commits and its report, not by its summary alone. Write your own summary for the person.
 - **Workers never ask the person.** A worker that hits a real decision writes `BLOCKED` with the question in its report and stops. Answer it from `design.md` when you can. Send it to a lookup when it needs code knowledge. Bring it to the person only when it is a preference call.
-- **A second opinion is the same prompt on a different model.** Agreement between the two is strong evidence.
+- **A second opinion is the same prompt on another vendor's model**, which in taith is the `vendor-reviewer` seat. Agreement between the two is strong evidence.
 
 ## Keep your context small
 
