@@ -223,6 +223,8 @@ Text copied from a source repo keeps the source author's style.
 | `explorer` | hybrid | humanlayer `rpi` `codebase-locator`, `codebase-analyzer`, `codebase-pattern-finder`, pstack's how explorer |
 | `web-researcher` | kept | humanlayer `rpi` `web-search-researcher`, with taith's name, description and tool list. The tool list adds `Write`, so it can write its research section file |
 | `slice-checker` | new | plan section 4.2 step 5 |
+| `review` | hybrid | Codey's `three-axis-review`, riptide `implementation-reviewer`'s four buckets in the Spec lane, decisions 6 to 10. Conflicting findings keep the source's precedence rule in a loop |
+| `comment-sicko` | adapted | pstack `comment-sicko`, report-only (decision 6). It checks a justification against nearby code only: pstack's `/how` and `/why` calls are dropped, because a subagent has no `Skill` tool and starts no explorers |
 
 "humanlayer" in this table is [humanlayer/skills](https://github.com/humanlayer/skills), MIT, version 1.1.0 of its `rpi` plugin. "riptide" is `riptide-skills`, an older copy of the same workflow that carries no licence file. Where both hold a file, taith follows humanlayer. The `lead` and `build` rows still say riptide because the core PR wrote them from the older copy and nobody has compared them with humanlayer yet.
 
