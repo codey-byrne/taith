@@ -89,7 +89,7 @@ Every skill sets `disable-model-invocation`. A skill runs because you typed it o
 
 ## Models
 
-Skills name a role and never a model. [The role sheet](skills/lead/references/roles.md) maps each role to a model. By default explorers run on Haiku or Sonnet, slice workers on Sonnet or Opus as the brief says, and the lead on the session model.
+Skills name a role and never a model. [The role sheet](skills/lead/references/roles.md) maps each role to a model. By default explorers run on Haiku or Sonnet, slice workers on Opus (Sonnet when the brief says a slice is mechanical), reviewers on Opus, and the lead on the session model.
 
 ## Credits and licence
 
