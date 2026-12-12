@@ -1,6 +1,6 @@
 ---
 name: explorer
-description: Read-only agent that answers one question about the codebase as it exists today, with file and line citations. Use for lookups, code walkthroughs and research questions. It describes and never recommends.
+description: Answers one question about the codebase as it exists today, with file and line citations, and changes no code. Use for research questions and for a how explainer that writes its answer to a file. Plain lookups use Explore. It describes and never recommends.
 tools: Read, Grep, Glob, Bash, Write
 model: sonnet
 ---
