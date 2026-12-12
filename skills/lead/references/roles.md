@@ -26,6 +26,7 @@ No role runs above `xhigh`. For the hardest work, raise a role one step. Use Fab
 | interrogate adversary | `general-purpose` | opus | high | `interrogate` |
 | swarm worker | `general-purpose` | opus | high | `swarm` lanes that write |
 | swarm reader | `Explore` | sonnet | medium | `swarm` lanes that only read |
+| transcript reader | `Explore` | opus | medium | the eval playbook, one per candidate transcript |
 
 The lead, a coordinator, and design judging run on the strongest model available. That is the session model, so start the lead on it.
 
