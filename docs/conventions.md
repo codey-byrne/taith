@@ -216,7 +216,7 @@ Text copied from a source repo keeps the source author's style.
 | `why` | adapted | pstack `why` at `d42aff0`, wrapped in one subagent because history is bulk, plus "When research calls this skill", so a research history question writes to its section file |
 | `design` | hybrid | Codey's `design`, riptide `create-design-discussion`, `create-prd`, `create-tdd` |
 | `design/references/views.md` | adapted | riptide `show-me` and the views in `create-tdd` and `create-research` |
-| `architect` | hybrid | pstack `architect`, Codey's design-it-twice runner constraints |
+| `architect` | hybrid | pstack `architect` at `d42aff0` (trace, then two sketches, arena only when large or contested), taith's follow-the-pattern path, Codey's design-it-twice runner constraints in the runner prompt |
 | `codebase-designing` | adapted | Codey's `codebase-designing`, pstack `architect`'s design red flags |
 | `outline` | hybrid | Codey's `structure`, riptide `create-structure-outline`, pstack's throughput checkpoint |
 | `build` | hybrid | Codey's `implement`, riptide `implement-outline`, pstack `feature` step 4 and `orchestrate` |
