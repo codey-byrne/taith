@@ -211,7 +211,7 @@ Text copied from a source repo keeps the source author's style.
 | `lead` playbooks `quick`, `feature` | hybrid | pstack `feature` playbook, Codey's pipeline, riptide tiers |
 | `research` | hybrid | Codey's `research`, riptide `create-research-questions` and `create-research` |
 | `how` | hybrid | pstack `how` at `d42aff0`, whose walkthrough is one explainer with a five-sentence brief, and the lookup contract in plan section 4.8 |
-| `why` | kept | pstack `why`. One addition: "When research calls this skill", so a research history question writes to its section file |
+| `why` | adapted | pstack `why` at `d42aff0`, wrapped in one subagent because history is bulk, plus "When research calls this skill", so a research history question writes to its section file |
 | `design` | hybrid | Codey's `design`, riptide `create-design-discussion`, `create-prd`, `create-tdd` |
 | `design/references/views.md` | adapted | riptide `show-me` and the views in `create-tdd` and `create-research` |
 | `architect` | hybrid | pstack `architect`, Codey's design-it-twice runner constraints |
