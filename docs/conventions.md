@@ -235,7 +235,7 @@ Core skills point at these by their agreed names. Each pointer resolves once the
 | `grill`, `domain-modelling` | `design` |
 | `arena` | `architect` |
 | `test-first`, `comments` | `build-slice`, the quick playbook |
-| `interrogate`, `swarm`, `unslop`, `technical-writing`, `show-me-your-work`, `benchmark-checklist`, `figure-it-out` | `lead` |
+| `interrogate`, `swarm`, `unslop`, `technical-writing`, `show-me-your-work`, `benchmark-checklist`, `figure-it-out` | `lead`. `run-loop` also reads `show-me-your-work` |
 | The program playbook | `lead` names the Program tier and points at `playbooks/program.md`. `own-pr` points at it and at `playbooks/babysit.md`. `run-loop` points at the four loop playbooks |
 | The other playbooks | Each PR that adds a playbook also adds its line to the list in `skills/lead/SKILL.md` |
 | `setup` | the role sheet |

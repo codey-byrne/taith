@@ -37,7 +37,7 @@ If no review has run on the current head, say so to the person before you go on.
 - **Check that nothing else holds the worktree.** Run `<plugin>/scripts/taith-worker status --planning <dir>`, where `<plugin>` is two levels above this skill's base directory. A worker that is still running can change the tree under you. Wait for it or replace it first.
 - **Commit what belongs to the change and is not yet committed.** Stage files by name. Never use `git add -A` or `git add .`.
 - **Never commit `.planning/`**, a scratch script, or a generated file that the change did not cause.
-- **Keep the slice commits as they are.** Each slice has a commit for its tests and one for its implementation. Review compared the two, and a squash erases that record. Reorder or amend only commits that have not been pushed.
+- **Keep the slice commits as they are.** Each slice has a commit for its tests and one for its implementation. Review compared the two, and a squash erases that record. Reorder or amend only commits that have not been pushed. pstack's `opening-a-pr` rebases into small, ordered commits instead. taith keeps the slice commits because review reads them.
 - **Write each commit message for why.** Use the imperative mood. The body does not restate the subject.
 - Run `git status` and read the result before you go on.
 
@@ -59,7 +59,7 @@ Save the description to `.planning/<feature>/pr-description.md`. With no `.plann
 
 Show the person the title, the description, the base branch, and whether the PR opens ready or as a draft. Ask once, and wait for a yes. A change they ask for is an edit to the description, not consent.
 
-**A PR owner does not ask.** Its brief says `Open the PR: yes` or `no`.
+**A worker whose brief carries the line does not ask.** A PR owner or a loop runner reads `Open the PR: yes` or `no` in its brief.
 
 - `yes`. Go on. The brief also names the base branch.
 - `no`, or no such line. Push nothing. Leave the title and the description in `pr-description.md`, and say in the report that the PR was not opened.
@@ -78,7 +78,7 @@ Push the branch with its upstream, then create the PR with the saved description
 
 When the forge offers them, also set the default reviewers and close the source branch on merge.
 
-Read the PR back from the forge before you report its state.
+Read the PR back from the forge before you report its state. Some PR tools open a draft by default. If the PR should be ready and reads as a draft, pass `draft: false` or mark it ready, then read it back again.
 
 **Then stop.** Opening a PR does not start a babysit, and no session ever merges. The person reviews and merges. A PR owner goes on to babysit its own PR, because its brief says so.
 

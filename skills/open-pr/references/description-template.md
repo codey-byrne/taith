@@ -13,7 +13,7 @@ Use these `##` headings in this order and add no other. `Why the change`, `Speci
 
 ## Special things to note
 
-- <One to three bullets. A warning for the reviewer, a migration, a compatibility limit, something left out on purpose, or a surprising decision. Write "None." when there is nothing.>
+- <One to three bullets. A warning for the reviewer, a migration, a compatibility limit, what the change could break beyond its own files, something left out on purpose, or a surprising decision. Write "None." when there is nothing.>
 
 ## Change outline
 

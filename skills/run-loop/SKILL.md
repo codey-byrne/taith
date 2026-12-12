@@ -13,7 +13,7 @@ This skill is the launcher. The playbook holds the method.
 | Playbook | The loop | It ends when |
 | --- | --- | --- |
 | `babysit` | Clear conflicts, review threads and CI on a PR or a stack | The merge frontier is merge-ready, or the mode in the brief is satisfied |
-| `shipping` | Verify each PR of a stack with a reader who is not its author | The verified run and its landing order are reported |
+| `shipping` | Verify each PR of a stack with a reader who is not its author, then move the next PR after each merge | The ceiling in the brief is reached, or the person stops it |
 | `hillclimb` | One change, one measurement, keep or revert | The stop predicate in the brief holds |
 | `autonomous-run` | The smallest change the evidence supports, checked against a predicate | The exit condition in the brief holds |
 
@@ -49,7 +49,7 @@ If the brief names a playbook that is not one of the four, or the playbook file 
 These hold whatever the playbook says.
 
 - **Never ask the person a question.** Where the playbook tells the lead to ask or to tell the person, write it in your report. Carry on with everything that does not depend on the answer. When nothing is left, report `BLOCKED` with the question and what you would choose.
-- **Never merge.** Not with a merge command and not with auto-merge. A shipping loop verifies and reports the order in which the PRs can land. The person merges.
+- **Never merge.** Not with a merge command and not with auto-merge. A shipping loop verifies, and keeps the order in which the PRs can land in `landing.md` in your run folder. Rewrite it whenever the order changes, so the lead can show it to the person while you wait for each merge. The person merges.
 - **The exit condition is fixed.** It is the predicate in your brief. Do not relax it to finish. A plateau is not an exit, so change your approach and keep going. A real dead end is `ISSUES`, with what you tried.
 - **Take the brief's word on outward actions.** It says whether you may push, to which branches, whether you may open a PR, and whether you may reply on review threads. Without a yes, you do not. Never force-push a branch that someone else owns, never deploy, and never delete data.
 - **Write only inside the worktree and your run folder.** Your run folder is the folder that holds your report. Never commit anything under `.planning/`.
@@ -59,7 +59,7 @@ These hold whatever the playbook says.
 
 ## The decision trail
 
-Keep a trail from the first iteration, through the **show-me-your-work** skill (`../show-me-your-work/SKILL.md`). Write it to `decisions.tsv` in your run folder, which is outside the worktree. Add one row per iteration: what changed, the check you ran, the result, and whether you kept it. Read the trail before each new attempt.
+Keep a trail from the first iteration, through the **show-me-your-work** skill (`../show-me-your-work/SKILL.md`). Write it to `decisions.tsv` in your run folder, which is outside the worktree. When the playbook defines its own columns, as `hillclimb` does, use them. Otherwise add one row per iteration: what changed, the check you ran, the result, and whether you kept it. Read the trail before each new attempt.
 
 The lead cannot see your context. The trail and the report are all it gets.
 

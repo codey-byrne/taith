@@ -16,7 +16,7 @@ Goal of the whole program, in one or two sentences: <from the program outline's 
 
 ## What earlier PRs landed
 
-<For each PR this one depends on: its branch, its head commit, and the seams it added that you build on. "Nothing. This PR does not depend on another." otherwise.>
+<For each PR this one depends on: its branch, its head commit, the seams it added that you build on, and `Report: <absolute path of its owner's report.md>`. Read each report in full before you start. "Nothing. This PR does not depend on another." otherwise.>
 
 ## What you may and may not do
 
