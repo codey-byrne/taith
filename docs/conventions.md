@@ -116,6 +116,7 @@ Each task keeps its files under `.planning/<feature>/` in the checkout where the
     └── report.md          # the worker's result
 ```
 
+- In the Program tier each PR has its own folder, `.planning/<feature>/prs/<pr>/`, with its own `outline.md`, `owner-brief.md`, `slices/` and `runs/`. Its PR owner is the only writer of that folder.
 - Pass every `.planning` path to a worker as an absolute path. A worker in a git worktree has no `.planning` folder of its own.
 - A worker never commits anything under `.planning/`.
 - Each file has one writer. Two agents never write the same file.
@@ -228,6 +229,10 @@ Text copied from a source repo keeps the source author's style.
 | `explorer` | hybrid | humanlayer `rpi` `codebase-locator`, `codebase-analyzer`, `codebase-pattern-finder`, pstack's how explorer |
 | `web-researcher` | kept | humanlayer `rpi` `web-search-researcher`, with taith's name, description and tool list. The tool list adds `Write`, so it can write its research section file |
 | `slice-checker` | new | plan section 4.2 step 5 |
+| `open-pr` | hybrid | Codey's `open-pr`, humanlayer-skills `visual-pr` (the body layout and the change outline), riptide `ci-commit`, pstack `opening-a-pr` |
+| `own-pr` | adapted | pstack Autopilot-full's owner, which upstream kept when it deleted `orchestrate`: one owner per PR, build to merge-ready |
+| `run-loop` | adapted | pstack `babysit`, `shipping`, `hillclimb` and `autonomous-run`, as one launcher |
+| `delegate` | adapted | pstack `poteto-agent` |
 | `lead` playbook `program` | hybrid | pstack `orchestrate`, `autopilot-full`, `autopilot-stack` and `multi-phase-plan` playbooks |
 | `lead` playbooks `refactoring`, `bug-fix`, `investigation`, `prototype`, `perf-issue`, `hillclimb`, `runtime-forensics`, `trace-forensics`, `visual-parity`, `eval`, `babysit`, `shipping`, `autonomous-run`, `session-pickup`, `pause-safely`, `worktree-cleanup`, `authoring-a-skill` | adapted | the pstack playbook of the same name. `bug-fix`, `session-pickup`, `pause-safely` and `worktree-cleanup` also take wording from the pstack Claude Code port |
 | `review` | hybrid | Codey's `three-axis-review`, riptide `implementation-reviewer`'s four buckets in the Spec lane, decisions 6 to 10. Conflicting findings keep the source's precedence rule in a loop |
@@ -247,14 +252,11 @@ Core and utility skills point at these by their agreed names. Each pointer resol
 | Item | Pointed at from |
 | --- | --- |
 | `review` | `lead`, `build`, the feature playbook |
-| `open-pr` | `lead`, `build`, both playbooks, `show-me` |
 | `grill`, `domain-modelling` | `design`, `setup`, `improve-codebase-design` |
 | `arena` | `architect`, `improve-codebase-design` through `architect` |
 | `test-first`, `comments` | `build-slice`, the quick playbook |
 | `interrogate`, `swarm` | `lead` |
-| `own-pr`, `run-loop` and the program playbook | `lead` names the Program tier and points at `playbooks/program.md` |
 | The other playbooks | Each PR that adds a playbook also adds its line to the list in `skills/lead/SKILL.md` |
-| `delegate` agent | `lead` |
 | Every planned skill in its routing table | `help`, which says a skill has not shipped when its folder is missing |
 
 ## Utility skills

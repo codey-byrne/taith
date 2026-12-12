@@ -81,9 +81,11 @@ Add `.planning/` to your `.gitignore`, or to `.git/info/exclude`, if you do not 
 | `skills/outline/` | Slices and the decision digest |
 | `skills/show-me/` | The views that research, design and the outline draw code with. Type `/taith:show-me` to see the current topic drawn |
 | `skills/build/`, `skills/build-slice/` | The lead's build step and the worker that implements one slice |
+| `skills/open-pr/` | Opens the PR, with a description that shows the shape of the change |
+| `skills/own-pr/`, `skills/run-loop/` | The workers that own one PR of a program and that run one long loop |
 | `skills/principle-*/` | pstack's 24 principles, unchanged |
 | `skills/setup/`, `skills/help/` and the other utility skills | Setup, help, writing, recall, verification and statechart skills. The full list is in the "Utility skills" section of [docs/conventions.md](docs/conventions.md) |
-| `agents/` | The `explorer`, `web-researcher` and `slice-checker` subagents |
+| `agents/` | The `explorer`, `web-researcher`, `slice-checker` and `delegate` subagents |
 | `scripts/taith-worker` | Starts, waits on and cleans up workers |
 | `docs/conventions.md` | The rules every skill follows. Read it before you change one |
 
