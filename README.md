@@ -91,16 +91,6 @@ Every skill sets `disable-model-invocation`. A skill runs because you typed it o
 
 Skills name a role and never a model. [The role sheet](skills/lead/references/roles.md) maps each role to a model. By default explorers run on Haiku or Sonnet, slice workers on Sonnet or Opus as the brief says, and the lead on the session model.
 
-## Credits
+## Credits and licence
 
-taith is assembled from three bodies of work.
-
-- **[pstack](https://github.com/cursor/plugins/tree/main/pstack)** by Lauren Tan. The lead that owns the design and delegates, the principles, `how`, `why` and `architect`, and the rule that every agent starts fresh with consolidated scope.
-- **[humanlayer](https://github.com/humanlayer/humanlayer)**'s RPI workflow by Dex Horthy and the HumanLayer team. Research that describes and never recommends, the structure outline as the last check before code, vertical slices, the views used to show the shape of code, and the web researcher agent.
-- **[codey-byrne/skills](https://github.com/codey-byrne/skills)**, itself adapted from HumanLayer's workflow and from [Matt Pocock's skills](https://github.com/mattpocock/skills). The research, design, structure and implement pipeline, and `codebase-designing`.
-
-[docs/conventions.md](docs/conventions.md) lists the sources of each skill.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+taith builds on [pstack](https://github.com/cursor/plugins), [humanlayer](https://github.com/humanlayer/skills) and [Matt Pocock's skills](https://github.com/mattpocock/skills), each under the MIT licence (© 2026 Lauren Tan, © 2026 HumanLayer, © 2026 Matt Pocock). taith is MIT too. See [LICENSE](LICENSE). [docs/conventions.md](docs/conventions.md) lists the sources of each skill.

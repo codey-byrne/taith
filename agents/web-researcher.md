@@ -1,7 +1,7 @@
 ---
 name: web-researcher
 description: Researches a question on the web and returns findings with quotes and links. Use for library and SDK documentation, release notes, and other facts that only the web holds.
-tools: WebSearch, WebFetch, Bash, TodoWrite
+tools: WebSearch, WebFetch, Bash, TodoWrite, Write
 model: sonnet
 ---
 
