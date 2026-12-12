@@ -64,7 +64,7 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ## Cross-model review of the trail
 
-Before handing back, spawn a reviewer on a different model family from the one that did the work. Use the `vendor-reviewer` role in the role sheet (`../lead/references/roles.md`). When that seat is absent, use the `trail reviewer` role and say in the Attention section that the reviewer shares the worker's model family. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
+Before handing back, spawn a reviewer on another vendor's model than the one that did the work. Use the `vendor-reviewer` role in the role sheet (`../lead/references/roles.md`). When that seat is absent, use the `trail reviewer` role and say in the Attention section that the reviewer shares the worker's model family. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.
