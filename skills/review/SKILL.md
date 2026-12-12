@@ -73,7 +73,7 @@ Start every lane in one message.
 
 **The cross-vendor seat.** The Defects lane goes to a model from another vendor, because a second model family catches what the first one reads past. In a loop, write the filled brief to `runs/review-<round>/seat-brief.md` and name the worker `review-<round>-seat`, so its report lands at `runs/review-<round>-seat/report.md`. Start it with `scripts/taith-worker spawn --role vendor-reviewer`, then `wait` on it. Run the script with `--help` for the other arguments. The seat's findings are the body of its `report.md`.
 
-With no `.planning` folder the script has nowhere to record a worker, so skip the seat and use the native path below.
+With no `.planning` folder, as when a person reviews someone else's PR, make a scratch folder with `mktemp -d` and pass it to the script as the planning folder, so the seat still runs. Delete the scratch folder when the round ends.
 
 If the script prints `BACKEND: native`, or the seat fails to start, or `wait` prints `STATUS: TIMEOUT`, start an `Explore` subagent with the same brief. Record the lane as `same family` so the reader knows no second vendor read the change. Never hold the round for the seat.
 
@@ -82,7 +82,7 @@ If the script prints `BACKEND: native`, or the seat fails to start, or `wait` pr
 Check each lane's return. A failed check earns one repair run.
 
 - **Usable.** The return is a `NO FINDINGS:` line, a `SKIPPED:` line, or at least one entry with a legal `label`.
-- **Paths in the diff.** For Standards, Comments, Structure and Defects, every `where` path appears in `git diff --name-only <base>...HEAD`. A Spec finding may point outside the diff, because a missing requirement has no hunk.
+- **Paths in the diff.** For Standards, Comments and Structure, every `where` path appears in `git diff --name-only <base>...HEAD`. A Spec finding may point outside the diff, because a missing requirement has no hunk. A Defects finding may too, because a caller the change broke can sit in an untouched file.
 - **Size findings kept.** Every path the size gate printed comes back from Structure as a `blocker (presumptive)`.
 - **Legal skip.** Only Standards and Comments may return `SKIPPED:`.
 
@@ -95,11 +95,12 @@ Pass through anything else odd with a one-line note under the lane: an unknown l
 ## 5. Merge and sort
 
 - **Merge.** A problem that two lanes found becomes one finding. Keep the stronger label, the clearest sentence, and both citations, and list both lanes.
-- **Conflicts.** When two findings ask for opposite changes, keep both and mark each with the other's id. A Structure finding that conflicts with the spec is still a finding. It says the spec was met with a shape that will cost later.
+- **Conflicts.** When two findings ask for opposite changes, keep both and mark each with the other's id. A Structure finding that conflicts with the spec is still a finding. It says the spec was met with a shape that will cost later. In a loop, decide which wins, because a fix worker cannot follow two opposite instructions: Structure and Standards generally win against Spec. Only the winner can be sorted `fix`. The other goes to `for the PR` with the conflict id.
 - **Number.** Give each finding an id of the form `R<round>-<n>`, blockers first. A finding keeps its id in later rounds.
 - **Sort.** A person gets the findings as they are. In a loop, decide each finding now, because nobody is there to ask:
   - A blocker is `fix`, unless a numbered decision in `design.md` or a line under `## Accepted deviations` in `outline.md` answers it. Then it is `declined`, with that citation as the reason.
-  - A suggestion is `fix` when it touches only lines the change already touches and needs no design decision. Otherwise it is `for the PR`, and `open-pr` lists it for the person.
+  - A Spec `addition` or `deviation` suggestion is `for the PR`. Its job is to show the person what changed beyond the spec, not to remove it before they see it.
+  - Any other suggestion is `fix` when it touches only lines the change already touches and needs no design decision. Otherwise it is `for the PR`, and `open-pr` lists it for the person.
 
 ## 6. Write the result
 
@@ -133,6 +134,7 @@ If the fix rewrote the change instead of patching it, run a full round. It still
 **The end rule.**
 
 - The loop ends at the first round whose status is `DONE`.
+- When the loop ends for any reason, move every suggestion still open under `## Fix` to `## For the PR`, so `open-pr` lists it.
 - The loop ends at round 3 whatever the status. Round 3's summary says "loop ended at the cap" and lists each open blocker. `build` starts no further fix round, tells the person, and carries the open blockers into the PR description.
 - A round that ends `BLOCKED` ends the loop.
 
@@ -140,4 +142,4 @@ A blocker that survives two fix rounds usually means the brief or the design is 
 
 ## Single-reviewer mode
 
-For a change of one or two files, the quick playbook asks for one reviewer. Run steps 1 and 2, then fill `references/single-prompt.md` and start one `Explore` subagent with the `review axis` role. It reads the diff against every lane's rubric in one pass. No seat starts and no file is written. Run the "usable" and "paths in the diff" checks, then reply with the findings and a status counted the same way. If the reviewer returns a blocker, the caller fixes it and may ask once more. The second answer is final.
+For a change of one or two files, the quick playbook asks for one reviewer. Run steps 1 and 2, then fill `references/single-prompt.md` and start one `Explore` subagent with the `review axis` role. It reads the diff against every lane's rubric in one pass. No seat starts and no file is written. Run the "usable" and "paths in the diff" checks (Defects findings exempt, as in step 4), then reply with the findings and a status counted the same way. If the reviewer returns a blocker, the caller fixes it and may ask once more. The second answer is final.

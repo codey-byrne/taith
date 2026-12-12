@@ -34,12 +34,15 @@ Then check the tests. For each test file that more than one commit touches, run
 last. A test whose assertion was
 removed or loosened after it was first committed is a deviation, unless the spec changed with it.
 
+When the spec comes from slice briefs, also check that each slice's tests landed in their own commit before the
+commit that implements them. A slice whose tests arrived with or after the implementation is a deviation.
+
 Report a finding for every deviation, addition and not done. Add one line to each entry, after `where`:
   bucket: deviation | addition | not done
 
 Labels for this lane:
 - not done is `blocker (presumptive)`.
-- deviation is `blocker (presumptive)` when you can quote the spec line it contradicts, and when the test check
+- deviation is `blocker (presumptive)` when you can quote the spec line it contradicts, or when the test check
   above caught it. Otherwise it is `suggestion`.
 - addition is `suggestion`, unless the spec lists it as out of scope. Then it is `blocker (presumptive)`.
 

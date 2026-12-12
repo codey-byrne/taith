@@ -1,8 +1,8 @@
 # Recheck prompt, for rounds 2 and 3
 
-Fill `{FIX_DIFF_CMD}`, `{FIX_COMMITS}`, `{FIX_FINDINGS}`, `{SPEC_SOURCE}`, `{VOCABULARY_PATH}`, `{BASELINE_PATH}`, `{PRESEEDED_FINDINGS}` and `{RETURN_CONTRACT}`. Change nothing else.
+Fill `{FIX_DIFF_CMD}`, `{FIX_COMMITS}`, `{FIX_FINDINGS}`, `{SPEC_SOURCE}`, `{RULE_FILES}`, `{RULE_STATUS}`, `{VOCABULARY_PATH}`, `{BASELINE_PATH}`, `{PRESEEDED_FINDINGS}` and `{RETURN_CONTRACT}`. Change nothing else.
 
-`{FIX_DIFF_CMD}` is `git diff <previous head>...HEAD`. `{FIX_COMMITS}` is the output of `git log <previous head>..HEAD --oneline`. `{FIX_FINDINGS}` is every finding marked `fix` in the previous round's findings file, copied whole with its id. `{SPEC_SOURCE}` is filled as in the Spec lane prompt. `{PRESEEDED_FINDINGS}` is the output of `file_size_gate.py <previous head>`, or `none`.
+`{FIX_DIFF_CMD}` is `git diff <previous head>...HEAD`. `{FIX_COMMITS}` is the output of `git log <previous head>..HEAD --oneline`. `{FIX_FINDINGS}` is every finding marked `fix` in the previous round's findings file, copied whole with its id. `{SPEC_SOURCE}` is filled as in the Spec lane prompt. `{RULE_FILES}` and `{RULE_STATUS}` are filled as in round 1. `{PRESEEDED_FINDINGS}` is the output of `file_size_gate.py <previous head>`, or `none`.
 
 ```
 You are rechecking a code change after a fix round. An earlier review raised the findings below, and a worker
@@ -25,11 +25,14 @@ A finding is STILL OPEN when the fix is missing, covers part of it, or meets `do
 removing the behaviour.
 
 Question 2. Did the fix introduce a blocker?
-Read only the lines the fix diff adds or changes, against these four rubrics.
+Read only the lines the fix diff adds or changes, against these five rubrics.
 
 - Spec. The spec is: {SPEC_SOURCE}
   A fix that breaks a spec line, or loosens or removes a test assertion, is a blocker.
-- Standards. A fix that breaks a rule in the repo's CLAUDE.md, AGENTS.md or contributing and style documents is a
+- Standards. A fix that breaks a rule in one of these files is a blocker:
+  {RULE_FILES}
+- Comments. {RULE_STATUS} When the comment rule is in force, a comment the fix adds that narrates the code, or a
+  public interface the fix adds with no doc comment, is a blocker. Otherwise nothing under this rubric is a
   blocker.
 - Structure. Read {VOCABULARY_PATH} and {BASELINE_PATH}. A script lists the files that the fix pushes past
   1,000 lines, or `none`: {PRESEEDED_FINDINGS}
