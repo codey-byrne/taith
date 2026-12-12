@@ -15,7 +15,7 @@ If the `Agent` tool rejects a model, omit `model` so the subagent runs on the se
 | how explainer | `taith:explorer` | opus | high | `how` walkthroughs |
 | why investigator | `general-purpose` | opus | high | `why` |
 | web researcher | `taith:web-researcher` | sonnet | medium | `research` |
-| architect runner | `general-purpose` | opus | high | `architect` through `arena` |
+| architect runner | `general-purpose` | opus | high | `architect`, only when it runs `arena` |
 | slice checker | `taith:slice-checker` | sonnet | medium | `build` |
 | review axis | `Explore` | sonnet | high | `review` lanes and its recheck |
 | comment reviewer | `taith:comment-sicko` | sonnet | medium | `review` |

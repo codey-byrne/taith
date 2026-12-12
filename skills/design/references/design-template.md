@@ -32,7 +32,7 @@ Numbered and durable. A brief refers to a decision by its number, so a number ne
 
 ### D1. <The decision, stated as a fact>
 
-<One or two sentences of rationale.>
+<One or two sentences of rationale. For a shape decision, say where leverage is high and where it is thin.>
 
 Rejected: <each option that lost, with one line on why>
 
