@@ -259,7 +259,6 @@ Core and utility skills point at these by their agreed names. Each pointer resol
 
 | Item | Pointed at from |
 | --- | --- |
-| `review` | `lead`, `build`, the feature playbook |
 | The other playbooks | Each PR that adds a playbook also adds its line to the list in `skills/lead/SKILL.md` |
 | Every planned skill in its routing table | `help`, which says a skill has not shipped when its folder is missing |
 
