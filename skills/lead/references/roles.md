@@ -22,6 +22,7 @@ No role runs above `xhigh`. For the hardest work, raise a role one step. Use Fab
 | review axis | `Explore` | opus | high | `review` lanes and its recheck |
 | comment reviewer | `taith:comment-sicko` | opus | medium | `review` |
 | native implementer | `general-purpose` | opus, or sonnet when the brief says the slice is mechanical | high | `build`, when hc is absent |
+| transcript reader | `Explore` | opus | medium | the eval playbook, one per candidate transcript |
 
 The lead, a coordinator, and design judging run on the strongest model available. That is the session model, so start the lead on it.
 
