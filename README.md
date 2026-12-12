@@ -79,6 +79,7 @@ Add `.planning/` to your `.gitignore`, or to `.git/info/exclude`, if you do not 
 | `skills/research/`, `skills/how/`, `skills/why/` | Reading the code and its history |
 | `skills/design/`, `skills/architect/`, `skills/codebase-designing/` | The design conversation, the shape step and the shared design vocabulary |
 | `skills/outline/` | Slices and the decision digest |
+| `skills/show-me/` | The views that research, design and the outline draw code with. Type `/taith:show-me` to see the current topic drawn |
 | `skills/build/`, `skills/build-slice/` | The lead's build step and the worker that implements one slice |
 | `skills/principle-*/` | pstack's 24 principles, unchanged |
 | `agents/` | The `explorer`, `web-researcher` and `slice-checker` subagents |

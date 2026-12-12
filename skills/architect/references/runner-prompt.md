@@ -1,6 +1,6 @@
 # Architect runner prompt
 
-Architect passes this file to every arena runner and fills in the inputs around it: the task, the grounding, the runner's constraint, the absolute paths of the **architect** and **codebase-designing** skills, an isolated working directory, and the path to write outputs to.
+Architect passes this file to every arena runner and fills in the inputs around it: the task, the grounding, the runner's constraint, the absolute paths of the **architect**, **codebase-designing** and **show-me** skills, an isolated working directory, and the path to write outputs to.
 
 Give each runner a different constraint, so the candidates differ:
 
@@ -21,5 +21,7 @@ Output a candidate design package:
 4. What the implementation hides behind the seam, and the dependency strategy per `deepening.md` in codebase-designing.
 5. A module map for larger work.
 6. Where leverage is high and where it is thin.
+
+Draw items 1, 2 and 5 with the views in the show-me skill, at the path you were given: a Mermaid diagram for a flow, the project's own language for a contract or a schema, and a file-tree diff for a module map.
 
 Bodies are `not implemented`. Hold to the constraint you were assigned, and don't hedge toward a safe middle: the differences between candidates are the signal.
