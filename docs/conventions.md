@@ -228,6 +228,8 @@ Text copied from a source repo keeps the source author's style.
 | `own-pr` | adapted | pstack Autopilot-full's owner, which upstream kept when it deleted `orchestrate`: one owner per PR, build to merge-ready |
 | `run-loop` | adapted | pstack `babysit`, `shipping`, `hillclimb` and `autonomous-run`, as one launcher |
 | `delegate` | adapted | pstack `poteto-agent` |
+| `review` | hybrid | Codey's `three-axis-review`, riptide `implementation-reviewer`'s four buckets in the Spec lane, decisions 6 to 10. Conflicting findings keep the source's precedence rule in a loop |
+| `comment-sicko` | adapted | pstack `comment-sicko`, report-only (decision 6). It checks a justification against nearby code only: pstack's `/how` and `/why` calls are dropped, because a subagent has no `Skill` tool and starts no explorers |
 
 ## What the core PR leaves for later PRs
 
