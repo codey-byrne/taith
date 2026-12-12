@@ -43,7 +43,7 @@ Show the questions to the person in your reply. Do not wait for sign-off. Go to 
 
 Spawn every question in one message. Take `model` and `effort` from the role sheet (`../lead/references/roles.md`).
 
-- **A `how` question** gets one `taith:explorer` subagent on the `explorer` role. Build its prompt from `references/explorer-brief.md`.
+- **A `how` question** gets one `taith:explorer` subagent on the `explorer` role. Build its prompt from `references/explorer-brief.md`. `{SHOW_ME_SKILL_ABSOLUTE_PATH}` is the absolute path of `../show-me/SKILL.md`.
 - **A `web` question** gets one `taith:web-researcher` subagent on the `web researcher` role. Give it the question, the key pointers, the absolute path of its section file, and the same output and reply rules as the brief. Tell it to write its findings to that file with `Write`, to include a link for every finding, and to write no other file. When the session has no web access, record the question as open in its section file with that reason, and carry on with the code and the local docs.
 - **A `why` question** runs through the **why** skill (`../why/SKILL.md`). Follow its section "When research calls this skill".
 

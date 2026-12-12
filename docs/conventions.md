@@ -222,6 +222,11 @@ Text copied from a source repo keeps the source author's style.
 
 "humanlayer" in this table is [humanlayer/skills](https://github.com/humanlayer/skills), MIT, version 1.1.0 of its `rpi` plugin. "riptide" is `riptide-skills`, an older copy of the same workflow that carries no licence file. Where both hold a file, taith follows humanlayer. The `lead` and `build` rows still say riptide because the core PR wrote them from the older copy and nobody has compared them with humanlayer yet.
 
+Two departures from humanlayer that are taith's own:
+
+- **One editing pass.** `design` and `outline` end with one pass that reads the document as its reader would. `rpi` has no such step.
+- **Facts found in design.** `rpi` folds them back into the research document. taith states them in `design.md` with their citation, so `research.md` stays the record of what research found.
+
 ## What the core PR leaves for later PRs
 
 Core skills point at these by their agreed names. Each pointer resolves once the PR that adds the skill lands.
@@ -229,7 +234,7 @@ Core skills point at these by their agreed names. Each pointer resolves once the
 | Item | Pointed at from |
 | --- | --- |
 | `review` | `lead`, `build`, the feature playbook |
-| `open-pr` | `lead`, `build`, both playbooks |
+| `open-pr` | `lead`, `build`, both playbooks, `show-me` |
 | `grill`, `domain-modelling` | `design` |
 | `arena` | `architect` |
 | `test-first`, `comments` | `build-slice`, the quick playbook |

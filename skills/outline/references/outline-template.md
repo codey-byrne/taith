@@ -77,7 +77,7 @@ Shared state: <each file, table or branch that two slices both write, and how th
 
 **Depends on.** <Slice numbers, or "None.">
 
-**Context.** <Exact sections worth pulling, such as design.md "D4" or research.md "Sessions persist to Postgres before the daemon acks the write". "None." when the digest is enough.>
+**Context.** <Exact sections worth pulling, such as design.md "D4" or research.md "Sessions persist to Postgres before the daemon acks the write". The absolute path of each HTML mock-up the slice builds. "None." when the digest is enough.>
 
 **Model.** <sonnet for a routine slice, opus for a hard one, with one line on why when it is opus.>
 

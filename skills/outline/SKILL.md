@@ -53,7 +53,7 @@ Rules for every slice:
 - **Say why it comes at this point** when Depends on does not already show it. A reviewer checks the order as well as the slices.
 - **Size it by judgment.** There is no line count. If a slice cannot be checked on its own, it is probably too small or not vertical enough.
 - **List files as paths only.** Show a signature where it is the clearest way to state intent. Never write a body. The outline is the header file.
-- **Give it a context line** that names the exact sections of `design.md` or `research.md` worth pulling, by heading. Most slices need none beyond the digest.
+- **Give it a context line** that names the exact sections of `design.md` or `research.md` worth pulling, by heading, and the path of any HTML mock-up from design that the slice builds. Most slices need none beyond the digest.
 
 Fill every field in `references/outline-template.md` for each slice.
 

@@ -78,9 +78,9 @@ When a technical choice changes what the person will see or what is in scope, sa
 
 ## 6. Finish
 
-`design.md` ends with no open question. A parked item is recorded as parked, with what would unblock it. Set `status: settled`.
+`design.md` ends with no open question. A parked item is recorded as parked, with what would unblock it.
 
-Then edit the document once as a reader. Check it against the **show-me** skill and the writing rules in `../../docs/conventions.md`. Cut each sentence and section that the outline or an implementer would not use. Replace a dense paragraph with the smallest view that makes its point. Check that each heading states a finding and that each view sits beside its text.
+Edit the document once as a reader. Check it against the **show-me** skill and the writing rules in `../../docs/conventions.md`. Cut each sentence and section that the outline or an implementer would not use. Replace a dense paragraph with the smallest view that makes its point. Check that each heading states a finding and that each view sits beside its text. Then set `status: settled`.
 
 Ask the person to read the System design and Program design sections top to bottom, because they have seen them only one decision at a time. Then run the **outline** skill (`../outline/SKILL.md`) in this session.
 
