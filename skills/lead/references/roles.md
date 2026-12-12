@@ -11,7 +11,6 @@ If the `Agent` tool rejects a model, omit `model` so the subagent runs on the se
 | Role | `subagent_type` | Model | Effort | Used by |
 | --- | --- | --- | --- | --- |
 | lookup | `Explore` | haiku | low | `how` lookups from any skill |
-| how explorer | `Explore` | sonnet | medium | `how` walkthroughs |
 | explorer | `taith:explorer` | sonnet | medium | `research` |
 | how explainer | `taith:explorer` | opus | high | `how` walkthroughs |
 | why investigator | `general-purpose` | sonnet | medium | `why` |
