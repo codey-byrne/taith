@@ -223,6 +223,8 @@ Text copied from a source repo keeps the source author's style.
 | `explorer` | hybrid | riptide `codebase-locator`, `codebase-analyzer`, `codebase-pattern-finder`, pstack's how explorer |
 | `web-researcher` | kept | riptide `web-search-researcher`. The frontmatter adds `Write`, so it can write its research section file |
 | `slice-checker` | new | plan section 4.2 step 5 |
+| `review` | hybrid | Codey's `three-axis-review`, riptide `implementation-reviewer`'s four buckets in the Spec lane, decisions 6 to 10. Conflicting findings keep the source's precedence rule in a loop |
+| `comment-sicko` | adapted | pstack `comment-sicko`, report-only (decision 6). It checks a justification against nearby code only: pstack's `/how` and `/why` calls are dropped, because a subagent has no `Skill` tool and starts no explorers |
 
 ## What the core PR leaves for later PRs
 
