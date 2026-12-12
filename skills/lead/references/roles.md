@@ -6,6 +6,8 @@ A line for the same role in `~/.claude/rules/taith-roles.md` overrides the line 
 
 If the `Agent` tool rejects a model, omit `model` so the subagent runs on the session model, and say so.
 
+No role runs above `xhigh`. For the hardest work, raise a role one step. Use Fable only when the person names it, or after two failed `opus` runs of the same brief, and only if the `Agent` tool accepts it.
+
 ## Native subagents
 
 | Role | `subagent_type` | Model | Effort | Used by |
@@ -16,13 +18,13 @@ If the `Agent` tool rejects a model, omit `model` so the subagent runs on the se
 | why investigator | `general-purpose` | opus | high | `why` |
 | web researcher | `taith:web-researcher` | sonnet | medium | `research` |
 | architect runner | `general-purpose` | opus | high | `architect`, only when it runs `arena` |
-| slice checker | `taith:slice-checker` | sonnet | medium | `build` |
-| review axis | `Explore` | sonnet | high | `review` lanes and its recheck |
-| comment reviewer | `taith:comment-sicko` | sonnet | medium | `review` |
-| native implementer | `general-purpose` | as the brief says | high | `build`, when hc is absent |
+| slice checker | `taith:slice-checker` | opus | medium | `build` |
+| review axis | `Explore` | opus | high | `review` lanes and its recheck |
+| comment reviewer | `taith:comment-sicko` | opus | medium | `review` |
+| native implementer | `general-purpose` | opus, or sonnet when the brief says the slice is mechanical | high | `build`, when hc is absent |
 | arena runner | `general-purpose` | opus | high | `arena`, when the caller names no role |
 | interrogate adversary | `general-purpose` | opus | high | `interrogate` |
-| swarm worker | `general-purpose` | sonnet | medium | `swarm` lanes that write |
+| swarm worker | `general-purpose` | opus | high | `swarm` lanes that write |
 | swarm reader | `Explore` | sonnet | medium | `swarm` lanes that only read |
 
 The lead, a coordinator, and design judging run on the strongest model available. That is the session model, so start the lead on it.
@@ -33,7 +35,7 @@ The lead, a coordinator, and design judging run on the strongest model available
 
 | Role | Launch prompt | Model | Permission mode | Lives for |
 | --- | --- | --- | --- | --- |
-| implementer | `/taith:build-slice <brief file>` | sonnet for a routine slice, opus for a hard one. The brief says which | `acceptEdits`, plus the allowlist the script writes from the brief's verify commands | one slice |
+| implementer | `/taith:build-slice <brief file>` | opus at high, or sonnet when the brief says the slice is mechanical | `acceptEdits`, plus the allowlist the script writes from the brief's verify commands | one slice |
 | pr-owner | `/taith:own-pr <outline section>` | opus | as implementer | one PR, build to merge-ready |
 | loop-runner | `/taith:run-loop <playbook> <target>` | opus | as implementer | one babysit, hillclimb, shipping or autonomous run |
 | vendor-reviewer | a plain-text prompt that names a brief file by absolute path | another vendor's model, from the recipes below | read-only | one review, one `arena` judging pass or one `interrogate` attack |
