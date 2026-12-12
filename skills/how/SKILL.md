@@ -15,7 +15,7 @@ This skill has two modes. Pick by the question.
 
 When in doubt, use a lookup. A walkthrough costs more and returns more than most questions need.
 
-Every spawn is an `Agent` call with `subagent_type: "taith:explorer"`. The explorer describes what exists, cites it, and recommends nothing. Take `model` and `effort` from the role sheet (`../lead/references/roles.md`). The roles are `lookup`, `explorer` and `how explainer`.
+Every spawn is an `Agent` call. A lookup and a walkthrough explorer use `subagent_type: "Explore"`, which cannot write a file. The how explainer uses `subagent_type: "taith:explorer"`, because it may write its output to a file. Every explorer describes what exists, cites it, and recommends nothing. Take `subagent_type`, `model` and `effort` from the role sheet (`../lead/references/roles.md`). The roles are `lookup`, `how explorer` and `how explainer`.
 
 ## Lookup
 
@@ -45,7 +45,7 @@ When in doubt, take the simple path.
 
 ### 2. Explore
 
-Split the question into two to four angles, each a distinct slice of the subsystem. Spawn all the explorers in one message on the `explorer` role, each with `references/explorer-brief.md` and its angle filled in.
+Split the question into two to four angles, each a distinct slice of the subsystem. Spawn all the explorers in one message on the `how explorer` role, each with `references/explorer-brief.md` and its angle filled in.
 
 ### 3. Synthesize
 
