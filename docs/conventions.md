@@ -225,7 +225,7 @@ Text copied from a source repo keeps the source author's style.
 | `web-researcher` | kept | riptide `web-search-researcher`. The frontmatter adds `Write`, so it can write its research section file |
 | `slice-checker` | new | plan section 4.2 step 5 |
 | `open-pr` | hybrid | Codey's `open-pr`, humanlayer-skills `visual-pr` (the body layout and the change outline), riptide `ci-commit`, pstack `opening-a-pr` |
-| `own-pr` | adapted | pstack `orchestrate`, "one owner per PR" |
+| `own-pr` | adapted | pstack Autopilot-full's owner, which upstream kept when it deleted `orchestrate`: one owner per PR, build to merge-ready |
 | `run-loop` | adapted | pstack `babysit`, `shipping`, `hillclimb` and `autonomous-run`, as one launcher |
 | `delegate` | adapted | pstack `poteto-agent` |
 

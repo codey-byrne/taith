@@ -12,7 +12,7 @@ Goal, in one or two sentences: <what the person wants from this loop>
 
 <Keep the lines for the playbook in use and delete the rest.>
 
-- Babysit mode: <drive | background | threads-only | check>
+- Babysit mode: <drive | threads-only | check>
 - Shipping stack: <each PR from the bottom up, with its branch>
 - Hillclimb metric: <the metric, the direction that counts as better, the baseline when it is known, and the tests that must keep passing>
 - Autonomous-run scope: <what the runner may change to reach the exit condition>
