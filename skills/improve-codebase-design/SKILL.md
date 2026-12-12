@@ -76,13 +76,15 @@ Do NOT propose interfaces yet. After the file is written, ask the user: "Which o
 
 Run the **architect** skill (`../architect/SKILL.md`) on the candidate the person picked.
 
-- **Grounding.** The walker's findings for that candidate are the grounding for Phase A. Send a gap through the **how**
+- **Grounding.** The walker's findings for that candidate are architect's grounding. Send a gap through the **how**
   skill (`../how/SKILL.md`). Run the **why** skill (`../why/SKILL.md`) when the deepening changes who owns what.
-- **Path.** A deepening moves an interface, so architect designs it twice through **arena** unless the new shape
-  follows a pattern the walk already found. Say which path it took.
-- **Constraints.** Pass the candidate's dependency category and any ADR it touches to every runner.
+- **Path.** A deepening moves an interface, so architect sketches two shapes and picks by its three tests, unless
+  the new shape follows a pattern the walk already found. It runs **arena** only when the deepening is large or
+  contested. Say which path it took.
+- **Constraints.** Pass the candidate's dependency category and any ADR it touches to architect, and to every runner
+  if arena runs.
 
-Architect returns one recommended shape with its rationale and what was rejected. It writes no implementation.
+Architect returns one recommended shape, the decisions behind it and what was rejected. It writes no implementation.
 
 ### 4. Ask the decision questions
 

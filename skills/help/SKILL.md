@@ -39,7 +39,7 @@ Check the state that changes the answer, and mention it only when it does.
 
 Installing changes nothing until the person types a skill. Every skill sets `disable-model-invocation`, and the plugin has no startup hook. The `README.md` at the plugin root has the details. Offer to word their first prompt with them, per `references/prompting.md`.
 
-If cost is the worry, say where the tokens go. The fan-outs are the research explorers, the architect runners, the slice workers and the review lanes. `/taith:setup` can put a cheaper model on any of those roles. The Quick tier starts no worker at all, so name it for a small change.
+If cost is the worry, say where the tokens go. The fan-outs are the research explorers, the slice workers and the review lanes. Arena runs only for a large or contested design. `/taith:setup` can put a cheaper model on any of those roles. The Quick tier starts no worker at all, so name it for a small change.
 
 ## Start a task with `/taith:lead`
 

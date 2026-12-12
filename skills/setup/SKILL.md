@@ -44,7 +44,7 @@ Show every native role with its model and effort after the budget, and mark each
 - A role takes one model and one effort level: `low`, `medium`, `high`, `xhigh` or `max`.
 - The value `session` runs the role on the session model. The `Agent` call then omits `model`.
 - Do not offer `implementer`, `native implementer`, `pr-owner` or `loop-runner`. The brief or the role sheet sets those per job.
-- If cost is the worry, say where the tokens go. Research explorers, the architect runners and the review lanes are the fan-outs. A cheaper model on those roles saves the most.
+- If cost is the worry, say where the tokens go. Research explorers, the slice workers and the review lanes are the fan-outs. A cheaper model on those roles saves the most.
 
 ### 5. Record the cross-vendor seat
 
