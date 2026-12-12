@@ -1,6 +1,6 @@
 # Design red flags
 
-Screen every candidate before synthesis. A red flag is a reason to revise or reject the shape.
+Use these when a shape feels wrong, or when arena compares candidates. A red flag is a reason to revise or reject the shape.
 
 ## Shallow module
 
