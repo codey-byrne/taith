@@ -89,7 +89,7 @@ Kept pstack skills are synced to `harness/pstack/claude-code` at upstream commit
 
 ## Roles and models
 
-A skill names a role and never a model. One exception: an outline slice and its brief may pick `sonnet` or `opus` within the implementer role, as plan section 4.7 asks. The role sheet at `skills/lead/references/roles.md` maps each role to a backend, a model and an effort level. A line in `~/.claude/rules/taith-roles.md` overrides the sheet. The `setup` skill writes that file.
+A skill names a role and never a model. One exception: an outline slice and its brief may drop the implementer from `opus` to `sonnet` for a mechanical slice, as plan section 4.7 asks. The role sheet at `skills/lead/references/roles.md` maps each role to a backend, a model and an effort level. A line in `~/.claude/rules/taith-roles.md` overrides the sheet. The `setup` skill writes that file.
 
 ## Artifacts
 
