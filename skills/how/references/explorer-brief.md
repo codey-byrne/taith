@@ -6,6 +6,8 @@ Build each explorer's prompt from this template. Fill the placeholders.
 
 Other explorers are investigating different slices of the same subsystem in parallel. Don't try to cover everything. Focus on your assigned angle and go deep. The codebase is at `{REPO_PATH}`.
 
+Describe what exists and recommend nothing. Cite every claim as `path:line` or `path:start-end`.
+
 ## Question
 
 > {QUESTION}
