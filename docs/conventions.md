@@ -56,7 +56,7 @@ Skills use Claude Code names.
 | Ask the person a multiple-choice question | `AskUserQuestion`, or plain text when it is absent |
 | Track steps | `TodoWrite` when the session offers it, otherwise a list in the reply |
 | Read-only fan-out with no special contract | `subagent_type: "Explore"` |
-| Code lookup and `how` walkthrough explorers | `subagent_type: "Explore"` |
+| Code lookup | `subagent_type: "Explore"` |
 | Research, and any explorer that writes its answer to a file | `subagent_type: "taith:explorer"` |
 | A helper that needs MCP tools | `subagent_type: "general-purpose"` |
 
@@ -210,8 +210,8 @@ Text copied from a source repo keeps the source author's style.
 | `lead` | hybrid | pstack `poteto-mode`, riptide's workflow tiers, plan sections 4.2 and 4.8 |
 | `lead` playbooks `quick`, `feature` | hybrid | pstack `feature` playbook, Codey's pipeline, riptide tiers |
 | `research` | hybrid | Codey's `research`, riptide `create-research-questions` and `create-research` |
-| `how` | hybrid | pstack `how`, the lookup contract in plan section 4.8 |
-| `why` | kept | pstack `why`. One addition: "When research calls this skill", so a research history question writes to its section file |
+| `how` | hybrid | pstack `how` at `d42aff0`, whose walkthrough is one explainer with a five-sentence brief, and the lookup contract in plan section 4.8 |
+| `why` | adapted | pstack `why` at `d42aff0`, wrapped in one subagent because history is bulk, plus "When research calls this skill", so a research history question writes to its section file |
 | `design` | hybrid | Codey's `design`, riptide `create-design-discussion`, `create-prd`, `create-tdd` |
 | `design/references/views.md` | adapted | riptide `show-me` and the views in `create-tdd` and `create-research` |
 | `architect` | hybrid | pstack `architect`, Codey's design-it-twice runner constraints |
