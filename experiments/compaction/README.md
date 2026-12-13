@@ -6,10 +6,10 @@ Both variants derive the phase and the files the lead must hold from `.planning/
 
 | Phase on disk | Re-attached verbatim after every compaction | On demand only |
 | --- | --- | --- |
-| research, design | lead `SKILL.md`, the tier's playbook, `task.md`, `design.md` | `research.md` |
+| research, design | lead `SKILL.md`, the tier's playbook, the phase's skill, `task.md`, `design.md` | `research.md` |
 | outline | as above, plus `outline.md` | `research.md` |
-| build (slice N of M) | lead `SKILL.md`, playbook, `task.md`, `outline.md`, `slices/N-brief.md` | `design.md`, `research.md` |
-| review and PR | lead `SKILL.md`, playbook, `task.md`, `outline.md` | `design.md`, `research.md` |
+| build (slice N of M) | lead `SKILL.md`, playbook, `build/SKILL.md`, `task.md`, `outline.md`, `slices/N-brief.md` | `design.md`, `research.md` |
+| review and PR | lead `SKILL.md`, playbook, `review/SKILL.md`, `task.md`, `outline.md` | `design.md`, `research.md` |
 
 ## Variant A: settings hooks (works everywhere hooks run)
 
@@ -20,7 +20,7 @@ Both variants derive the phase and the files the lead must hold from `.planning/
 - `PreToolUse` denies every main-agent tool call except a `Read` of a pending anchor while the gate is armed. Subagents are never gated.
 - `PostToolUse` on `Read` clears an anchor once it has been read in full.
 
-Test: `./test_anchor.sh` (23 checks, no model, no session).
+Test: `./test_anchor.sh` (24 checks, no model, no session).
 
 ## Variant B: a mod (`mod/`)
 

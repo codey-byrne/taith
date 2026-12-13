@@ -50,6 +50,7 @@ ss="$(echo '{"hook_event_name":"SessionStart","source":"compact"}' | run reinjec
 ctx="$(python3 -c 'import json,sys;print(json.load(sys.stdin)["hookSpecificOutput"]["additionalContext"])' <<<"$ss")"
 (( ${#ctx} <= 10000 )) && ok "additionalContext within cap (${#ctx})" || bad "context over cap"
 [[ "$ctx" == *'playbooks/feature.md">'* ]] && ok "playbook inlined" || bad "playbook not inlined"
+[[ "$ctx" == *"skills/build/SKILL.md"* ]] && ok "the build skill is an anchor in the build phase" || bad "phase skill missing"
 [[ "$ctx" == *"Read these files in full"*"outline.md"* ]] && ok "outline.md gated, not inlined" || bad "outline gating"
 [[ -f "$feat/.compaction-reread" ]] && ok "gate armed" || bad "gate not armed"
 [[ -z "$(echo '{"source":"startup"}' | run reinject)" ]] && ok "startup source ignored" || bad "startup source"

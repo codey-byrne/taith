@@ -118,8 +118,14 @@ def derive(proj: Path) -> dict | None:
     else:
         phase = "review and PR"
 
+    # The skill that runs the current step: read by path, so Claude Code's own
+    # skill re-attachment after compaction does not cover it.
+    phase_skill = {"clarify": None, "research": "research", "design": "design", "outline": "outline",
+                   "build": "build", "review": "review"}.get(phase.split(" ")[0])
+    skill = root / f"skills/{phase_skill}/SKILL.md" if phase_skill else None
+
     # What must be in context, verbatim, for this phase. Order = priority.
-    must = [lead, playbook, f("task.md")]
+    must = [lead, playbook] + ([skill] if skill else []) + [f("task.md")]
     refs = [f("research.md")]
     if phase.startswith("design"):
         must += [f("design.md")]
@@ -215,7 +221,7 @@ def reinject_context(state: dict) -> tuple[str, list[str]]:
 
 def main() -> int:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "state"
-    hook = read_hook()
+    hook = {} if cmd == "state" else read_hook()
     state = derive(project_dir(hook))
 
     if cmd == "state":
