@@ -2,17 +2,98 @@
   "schema": 1,
   "run": "feat-login",
   "playbook": "feature",
-  "folder": "/home/codey/app/.planning/feat-login",
-  "version": 9,
   "finished": false,
   "steps": [
-    { "id": "clarify",  "role": "lead",       "mode": "inline",      "after": [],           "phase": "done" },
-    { "id": "research", "role": "researcher", "mode": "headless",    "after": ["clarify"],  "phase": "done", "terminal": "t4" },
-    { "id": "design",   "role": "designer",   "mode": "interactive", "after": ["research"], "phase": "awaiting_person", "gate": "signoff", "terminal": "t5", "note": "design.md: 7 decisions" },
-    { "id": "outline",  "role": "outliner",   "mode": "headless",    "after": ["design"],   "phase": "pending" },
-    { "id": "build",    "role": "builder",    "mode": "interactive", "after": ["outline"],  "phase": "pending" },
-    { "id": "review",   "role": "reviewer",   "mode": "headless",    "after": ["build"],    "phase": "pending", "round": 0, "max_rounds": 3 },
-    { "id": "pr",       "role": "builder",    "mode": "interactive", "after": ["review"],   "phase": "pending", "gate": "consent" }
+    {
+      "id": "clarify",
+      "after": [],
+      "phase": "done",
+      "skill": "clarify",
+      "run": "inline",
+      "tries": 0,
+      "epoch": 1
+    },
+    {
+      "id": "research",
+      "after": [
+        "clarify"
+      ],
+      "phase": "done",
+      "terminal": "t4",
+      "skill": "research",
+      "run": "headless",
+      "tries": 0,
+      "epoch": 1
+    },
+    {
+      "id": "design",
+      "after": [
+        "research"
+      ],
+      "phase": "awaiting_person",
+      "gate": "signoff",
+      "terminal": "t5",
+      "skill": "design",
+      "run": "interactive",
+      "tries": 0,
+      "epoch": 1,
+      "detail": "design.md: 7 decisions"
+    },
+    {
+      "id": "outline",
+      "after": [
+        "design"
+      ],
+      "phase": "pending",
+      "skill": "outline",
+      "run": "headless",
+      "tries": 0,
+      "epoch": 1
+    },
+    {
+      "id": "build",
+      "after": [
+        "outline"
+      ],
+      "phase": "pending",
+      "skill": "build",
+      "run": "interactive",
+      "tries": 0,
+      "epoch": 1
+    },
+    {
+      "id": "review",
+      "after": [
+        "build"
+      ],
+      "phase": "pending",
+      "round": 0,
+      "max_rounds": 3,
+      "skill": "review",
+      "run": "headless",
+      "tries": 0,
+      "epoch": 1
+    },
+    {
+      "id": "pr",
+      "after": [
+        "review"
+      ],
+      "phase": "pending",
+      "gate": "consent",
+      "skill": "open-pr",
+      "run": "interactive",
+      "tries": 0,
+      "epoch": 1
+    }
   ],
-  "next": [{ "kind": "ask_person", "step": "design", "why": "sign off design.md" }]
+  "next": [
+    {
+      "kind": "ask_person",
+      "step": "design",
+      "why": "sign off design.md"
+    }
+  ],
+  "feature": "feat-login",
+  "stale": []
 }

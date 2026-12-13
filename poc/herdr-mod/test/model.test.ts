@@ -12,6 +12,14 @@ test("parses schema 1 and refuses anything else", () => {
   expect(parseStatus("warning: something\n{").error).toContain("not JSON");
 });
 
+test("a retried step shows its newest epoch's terminal", () => {
+  const ws = workersByStep([
+    term("t9", "build", { labels: { "taith.run": "feat-login", "taith.step": "build", "taith.epoch": "2" } }),
+    term("t3", "build", { labels: { "taith.run": "feat-login", "taith.step": "build", "taith.epoch": "1" } }),
+  ], "feat-login");
+  expect(ws.get("build").address).toBe("t9");
+});
+
 test("workers are matched by run and step label, live terminal preferred", () => {
   const ws = workersByStep([
     term("t5", "design", { state: "finished" }),
@@ -30,8 +38,8 @@ test("a linear playbook lays out one step per column, with the gate asking for s
   const design = cols[2][0];
   expect(design.canApprove).toBe(true);
   expect(design.tone).toBe("blocked");
-  expect(design.subtitle).toBe("designer · needs your sign-off");
-  expect(cols[5][0].subtitle).toBe("reviewer · pending · round 0/3");
+  expect(design.subtitle).toBe("design · needs your sign-off");
+  expect(cols[5][0].subtitle).toBe("review · pending · round 0/3");
 });
 
 test("parallel steps share a column and a cycle does not hang", () => {

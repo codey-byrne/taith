@@ -33,8 +33,10 @@ export function workersByStep(terminals, run) {
     if (labels["taith.run"] !== run || !labels["taith.step"]) continue;
     const step = labels["taith.step"];
     const prev = out.get(step);
-    // A retried step can leave an older finished terminal behind: prefer the live one.
-    if (!prev || (prev.state !== "live" && t.state === "live")) out.set(step, t);
+    // A retried step leaves older terminals behind: prefer the highest taith.epoch, then a live one.
+    const epoch = Number(labels["taith.epoch"] ?? 0);
+    const prevEpoch = Number(prev?.labels?.["taith.epoch"] ?? 0);
+    if (!prev || epoch > prevEpoch || (epoch === prevEpoch && prev.state !== "live" && t.state === "live")) out.set(step, t);
   }
   return out;
 }
@@ -93,14 +95,16 @@ export function card(step, worker) {
       break;
   }
   const rounds = step.max_rounds ? ` · round ${step.round ?? 0}/${step.max_rounds}` : "";
+  // The CLI names the step's skill; older drafts of the contract said role.
+  const who = step.skill ?? step.role ?? step.run ?? "";
   return {
     id: step.id,
-    role: step.role,
+    role: who,
     phase: step.phase,
     tone,
     title: step.id,
-    subtitle: `${step.role} · ${label}${rounds}`,
-    note: step.note ?? null,
+    subtitle: `${who} · ${label}${rounds}`,
+    note: step.detail ?? step.note ?? null,
     terminal: worker?.address ?? step.terminal ?? null,
     canApprove: step.phase === "awaiting_person",
   };

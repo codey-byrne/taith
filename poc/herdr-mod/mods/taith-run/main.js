@@ -5,6 +5,7 @@
 //
 // Open it from the lead's terminal:
 //   herdr-app do pane.split --direction right --mod taith-run --props '{"folder":"/abs/.planning/feat-x"}'
+// folder is the run's .planning/<feature> folder; the CLI keeps run/journal.jsonl under it.
 
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
@@ -49,7 +50,7 @@ export default class TaithRun extends View {
   refresh(cx) {
     cx.spawn(async (cx) => {
       try {
-        const r = await exec("taith", ["status", "--json"], { cwd: this.folder, timeout: 5000 });
+        const r = await exec("taith", ["status", "--json", "--planning", this.folder], { timeout: 5000 });
         if (r.code !== 0) {
           this.error = (r.stderr || r.stdout).trim().split("\n").slice(-3).join("\n") || `taith status exited ${r.code}`;
         } else {
@@ -73,7 +74,7 @@ export default class TaithRun extends View {
     cx.spawn(async (cx) => {
       for (const step of steps) {
         // The CLI validates the step's artifact and appends to its journal, or does nothing.
-        await exec("taith", ["observe", step], { cwd: this.folder, timeout: 30000 }).catch(() => null);
+        await exec("taith", ["observe", step, "--planning", this.folder], { timeout: 30000 }).catch(() => null);
       }
       this.busy = false;
       this.refresh(cx);
@@ -82,7 +83,7 @@ export default class TaithRun extends View {
 
   approve(step, cx) {
     cx.spawn(async (cx) => {
-      const r = await exec("taith", ["approve", step, "--by", "person"], { cwd: this.folder, timeout: 10000 }).catch((e) => ({ code: 1, stdout: "", stderr: String(e) }));
+      const r = await exec("taith", ["approve", step, "--planning", this.folder], { timeout: 10000 }).catch((e) => ({ code: 1, stdout: "", stderr: String(e) }));
       if (r.code !== 0) notify({ title: "taith approve failed", body: (r.stderr || r.stdout).trim(), level: "error" });
       // Tell the lead, so it does not wait for a word from the person that already came as a click.
       else if (this.lead) await exec("hc", ["send", this.lead, `[taith] The person approved ${step} in Herdr. Run \`taith next\`.`]).catch(() => null);
@@ -111,7 +112,7 @@ export default class TaithRun extends View {
 
     const header = h_flex().justify_between().child(
       div().font_semibold().child(`${this.status.run} · ${this.status.playbook}${this.status.finished ? " · finished" : ""}`),
-    ).child(div().text_color(t.dim).child(this.error ? `stale: ${this.error}` : `v${this.status.version ?? "?"}`));
+    ).child(div().text_color(t.dim).child(this.error ? `stale: ${this.error}` : this.status.stale?.length ? `${this.status.stale.length} late reports` : ""));
 
     const board = h_flex().gap(8).flex_1().overflow_x_scrollbar().children(
       this.cols.map((col, i) => v_flex().id(`col-${i}`).gap(6).w(190).children(col.map((c) => this.cardView(c, t)))),

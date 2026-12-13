@@ -42,12 +42,13 @@ Install by copying `mods/taith-run/` to `~/.config/herdr-app/mods/`, then
   on master on 11 December and are not in a release yet: the released check caught it, and the
   mod now uses `notify({action})`. The only errors left are the theme colour typing
   (`#${string}` against `string`), which the shipped `agents` mod trips 29 times too.
-- **7 logic tests** (`bun test test/`) on `model.js`: schema refusal, label matching,
-  column layout (linear, parallel, a cycle), blocked-worker tone, one alert per step and
+- **8 logic tests** (`bun test test/`) on `model.js`: schema refusal, label matching,
+  column layout (linear, parallel, a cycle), newest epoch wins, blocked-worker tone, one alert per step and
   phase, and the pump only firing on a turn or state change.
 
-Not checked: rendering, `herdr-app check`, the folder watch, real hc labels, and a real CLI
-(the CLI is the sibling study's; this prototype only fixes the contract it needs).
+Not checked: rendering, `herdr-app check`, the folder watch, real hc labels, and running against the real CLI.
+The mod's fixture and fields follow the CLI prototype's `status --json` (branch
+`claude/project-thread-i29fzy`), read from its source, but the two have not run together.
 
 ## Known shortcuts
 
