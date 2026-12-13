@@ -1,0 +1,22 @@
+{
+  "modelSettings": {
+    "claude-opus-5-5": { "autoCompactWindow": 400000 }
+  },
+  "idleCompaction": false,
+  "hooks": {
+    "PreCompact": [
+      { "hooks": [ { "type": "command", "command": "python3 \"$TAITH_ROOT/experiments/compaction/mod/bin/anchor.py\" precompact" } ] }
+    ],
+    "SessionStart": [
+      { "matcher": "compact",
+        "hooks": [ { "type": "command", "command": "python3 \"$TAITH_ROOT/experiments/compaction/mod/bin/anchor.py\" reinject" } ] }
+    ],
+    "PreToolUse": [
+      { "hooks": [ { "type": "command", "command": "python3 \"$TAITH_ROOT/experiments/compaction/mod/bin/anchor.py\" gate" } ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Read",
+        "hooks": [ { "type": "command", "command": "python3 \"$TAITH_ROOT/experiments/compaction/mod/bin/anchor.py\" mark-read" } ] }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "taith-anchor",
+  "version": "0.1.0",
+  "description": "Deterministic compaction for a single-session taith lead: phase-aware summary instructions, anchor files re-attached verbatim, and a compaction at the design-to-build boundary"
+}
