@@ -1,0 +1,53 @@
+# The Feature playbook as data. Order and gates live here; judgement lives in skills.
+name = "feature"
+
+[[step]]
+id = "clarify"
+role = "lead"
+mode = "inline"
+produces = "task.md"
+
+[[step]]
+id = "research"
+role = "researcher"
+mode = "headless"
+after = ["clarify"]
+produces = "research.md"
+
+[[step]]
+id = "design"
+role = "designer"
+mode = "interactive"
+after = ["research"]
+produces = "design.md"
+gate = "signoff"
+
+[[step]]
+id = "outline"
+role = "outliner"
+mode = "headless"
+after = ["design"]
+produces = "outline.md"
+
+[[step]]
+id = "build"
+role = "builder"
+mode = "interactive"
+after = ["outline"]
+produces = "report.md"
+
+[[step]]
+id = "review"
+role = "reviewer"
+mode = "headless"
+after = ["build"]
+produces = "findings.md"
+max_rounds = 3
+on_issues = "build"
+
+[[step]]
+id = "pr"
+role = "builder"
+mode = "interactive"
+after = ["review"]
+gate = "consent"
