@@ -1,0 +1,54 @@
+# The same Feature playbook with no hc at all: every step runs in the lead's own session
+# (subagents and workflows). This is option B's shape with D's state machine as the gate.
+name = "feature-native"
+version = 1
+
+[[step]]
+id = "clarify"
+run = "lead"
+produces = "task.md"
+check = "exists"
+
+[[step]]
+id = "research"
+run = "lead"
+after = ["clarify"]
+produces = "research.md"
+check = "exists"
+
+[[step]]
+id = "design"
+run = "lead"
+after = ["research"]
+produces = "design.md"
+check = "accepted"
+
+[[step]]
+id = "outline"
+run = "lead"
+after = ["design"]
+produces = "outline.md"
+check = "accepted"
+gate = "signoff"
+
+[[step]]
+id = "build"
+run = "lead"
+after = ["outline"]
+produces = "report.md"
+check = "report"
+
+[[step]]
+id = "review"
+run = "lead"
+after = ["build"]
+produces = "findings.md"
+check = "report"
+max_rounds = 3
+on_issues = "build"
+
+[[step]]
+id = "pr"
+run = "lead"
+after = ["review"]
+gate = "consent"

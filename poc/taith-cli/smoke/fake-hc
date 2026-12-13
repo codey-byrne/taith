@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""A stand-in for `hc connect`: line-delimited JSON-RPC on stdio, state in $FAKE_HC_STATE.
+Shapes follow direction-study/ambitious-substrate.md, which were read from hc's schema but
+never seen on the wire. This proves taith's client and CLI plumbing, not hc compatibility."""
+import json, os, sys
+state_path = os.environ["FAKE_HC_STATE"]
+def load():
+    try: return json.load(open(state_path))
+    except FileNotFoundError: return {"n": 0, "terms": [], "sent": []}
+def save(s): json.dump(s, open(state_path, "w"))
+if sys.argv[1:] != ["connect"]: sys.exit("fake hc only speaks `connect`")
+for line in sys.stdin:
+    req = json.loads(line); m = req["method"]; p = req.get("params", {}); s = load(); res = None; err = None
+    if m == "hello": res = {"generation": 1}
+    elif m == "terminal.run":
+        if any(t["name"] == p["name"] and t["state"] == "running" for t in s["terms"]):
+            err = {"code": -32000, "message": "name taken", "data": {"kind": "conflict"}}
+        else:
+            s["n"] += 1; addr = f"t{s['n']}"
+            s["terms"].append({"address": addr, "name": p["name"], "labels": p["labels"], "state": "running", "argv": p["argv"]})
+            res = {"address": addr}
+    elif m == "terminal.list":
+        want = set(p.get("labels", [])); res = {"terminals": [t for t in s["terms"] if want <= set(t["labels"])]}
+    elif m == "terminal.send": s["sent"].append([p["terminal"], p["text"]]); res = {}
+    elif m == "terminal.kill":
+        for t in s["terms"]:
+            if t["address"] == p["terminal"]: t["state"] = "finished"; t["exit_code"] = 143
+        res = {}
+    elif m == "events.subscribe": res = {"snapshot": []}
+    else: err = {"code": -32601, "message": m, "data": {"kind": "not_found"}}
+    save(s)
+    out = {"jsonrpc": "2.0", "id": req["id"]}
+    out["error" if err else "result"] = err or res
+    print(json.dumps(out), flush=True)
