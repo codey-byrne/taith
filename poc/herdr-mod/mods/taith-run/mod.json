@@ -1,0 +1,1 @@
+{ "place": "none", "size": 420, "palette": [{ "title": "taith: refresh run view", "command": "taith-run.refresh", "words": "taith run graph" }] }

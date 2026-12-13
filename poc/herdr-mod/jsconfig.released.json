@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ES2022", "moduleResolution": "bundler", "lib": ["ES2022"],
+    "checkJs": true, "strict": true, "strictNullChecks": false, "noImplicitAny": false, "noEmit": true, "skipLibCheck": true,
+    "paths": { "herdr": ["./types/herdr.released.d.ts"] }
+  },
+  "include": ["mods/taith-run/*.js", "types/gpui-kit.d.ts"]
+}

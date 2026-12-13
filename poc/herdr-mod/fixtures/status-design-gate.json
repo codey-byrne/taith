@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "run": "feat-login",
+  "playbook": "feature",
+  "folder": "/home/codey/app/.planning/feat-login",
+  "version": 9,
+  "finished": false,
+  "steps": [
+    { "id": "clarify",  "role": "lead",       "mode": "inline",      "after": [],           "phase": "done" },
+    { "id": "research", "role": "researcher", "mode": "headless",    "after": ["clarify"],  "phase": "done", "terminal": "t4" },
+    { "id": "design",   "role": "designer",   "mode": "interactive", "after": ["research"], "phase": "awaiting_person", "gate": "signoff", "terminal": "t5", "note": "design.md: 7 decisions" },
+    { "id": "outline",  "role": "outliner",   "mode": "headless",    "after": ["design"],   "phase": "pending" },
+    { "id": "build",    "role": "builder",    "mode": "interactive", "after": ["outline"],  "phase": "pending" },
+    { "id": "review",   "role": "reviewer",   "mode": "headless",    "after": ["build"],    "phase": "pending", "round": 0, "max_rounds": 3 },
+    { "id": "pr",       "role": "builder",    "mode": "interactive", "after": ["review"],   "phase": "pending", "gate": "consent" }
+  ],
+  "next": [{ "kind": "ask_person", "step": "design", "why": "sign off design.md" }]
+}
